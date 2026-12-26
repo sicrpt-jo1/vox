@@ -1,0 +1,26 @@
+[package]
+name = "voxcord"
+version = "0.2.0"
+description = "Voxcord - lightweight desktop & mobile voice, streaming, and chat client"
+authors = ["Voxcord"]
+edition = "2021"
+
+[lib]
+name = "voxcord_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+# Optimize binary size & keep runtime RAM well under 250 MB across desktop and mobile
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

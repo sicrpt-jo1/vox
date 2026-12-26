@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Required for unmuted voice calls and inline voice-note recording -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Voxcord uses your microphone only when you unmute in a call or record a voice message.</string>
+  <!-- Keeps active voice calls alive when switching apps or locking the screen -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>audio</string>
+  </array>
+  <!-- Allow inline WebRTC audio/video playback without forcing fullscreen -->
+  <key>NSCameraUsageDescription</key>
+  <string>Voxcord only requests media permissions when you explicitly start streaming.</string>
+</dict>
+</plist>

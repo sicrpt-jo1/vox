@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-rail: #1e1f22;
+  --color-sidebar: #2b2d31;
+  --color-chat: #313338;
+  --color-elevated: #383a40;
+  --color-panel: #232428;
+  --color-pop: #111214;
+  --color-hover: #35373c;
+  --color-active: #404249;
+  --color-border-hairline: #3f4147;
+
+  --color-blurple: #5865f2;
+  --color-blurple-hover: #4752c4;
+  --color-status-online: #23a55a;
+  --color-status-idle: #f0b232;
+  --color-status-dnd: #f23f43;
+  --color-status-offline: #80848e;
+
+  --color-ink-primary: #f2f3f5;
+  --color-ink-secondary: #dbdee1;
+  --color-ink-muted: #949ba4;
+  --color-ink-subtle: #6d737b;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+    background-color: #1e1f22;
+    color: #dbdee1;
+    letter-spacing: 0.005em;
+  }
+
+  /* Subtle Voxcord dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #1a1b1e;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #111214;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Narrow scrollbar variant for channel/member sidebars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+.scrollbar-thin:hover::-webkit-scrollbar-thumb {
+  background-color: #1a1b1e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
